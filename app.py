@@ -1,7 +1,7 @@
 import json
 import re
 from pathlib import Path
-import hashlib
+
 
 import streamlit as st
 import torch
@@ -70,12 +70,6 @@ try:
 except Exception as exc:
     st.error(f'Unable to load model: {exc}. Check that the vocabulary and model architecture match training.')
     st.stop()
-
-
-st.write(
-    "Streamlit Model SHA256:",
-    hashlib.sha256(model_path.read_bytes()).hexdigest()
-)
 
 review = st.text_area('Customer review', placeholder='The fabric is comfortable and fits perfectly.', height=130)
 if st.button('Predict recommendation', type='primary'):
