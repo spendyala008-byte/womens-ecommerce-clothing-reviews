@@ -6,7 +6,15 @@ import hashlib
 import streamlit as st
 import torch
 from torch import nn
+import nltk
 from nltk.tokenize import word_tokenize
+
+@st.cache_resource
+def setup_nltk():
+    nltk.download("punkt_tab", quiet=True, raise_on_error=True)
+    return True
+
+setup_nltk()
 
 ROOT = Path(__file__).resolve().parent
 MAX_LEN = 100
